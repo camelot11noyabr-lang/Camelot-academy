@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camelot Academy – Online Tests</title>
+<style>
+:root{--navy:#9b1128;--navy2:#b3142e;--navy3:#cc1c38;--gold:#fff;--gold2:#ffe6ea;--white:#fff;--mut:#ffd0d7;--ok:#fff;--bad:#ffd0d7;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--white);background:radial-gradient(1200px 600px at 50% -10%,var(--navy3),var(--navy) 60%) fixed;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+.gold{color:var(--gold)}
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 8px}
+.logo svg{width:92px;height:92px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.brand{font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1.6rem;margin-top:10px;color:#fff}
+.brand small{display:block;font-size:.7rem;letter-spacing:.5em;color:var(--white);opacity:.8}
+.hero{text-align:center;margin:18px 0 26px}
+.hero h1{font-size:clamp(1.6rem,6vw,2.2rem)}
+.hero p{color:var(--mut);margin:10px auto 0;max-width:460px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px 14px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none}
+.card .ic{font-size:1.8rem}
+.card h3{font-size:1.1rem;margin:8px 0 4px;color:var(--gold2)}
+.card p{margin:0;font-size:.82rem;color:var(--mut)}
+.card .meta{margin-top:10px;font-size:.75rem;color:var(--white);opacity:.75}
+.btn{appearance:none;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.gold-btn{background:#fff;color:#b3142e}
+.ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.35)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pill{background:var(--navy2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.warn{color:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.bar{height:6px;background:var(--navy2);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.q{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 16px}
+.q .num{color:var(--gold);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.q h2{font-size:1.2rem;margin:6px 0 16px;line-height:1.4}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--navy);color:var(--white);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px;margin-bottom:10px;font:inherit;cursor:pointer}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy3);color:var(--gold2);font-size:.85rem}
+.opt.sel{border-color:var(--gold);background:var(--navy3)}
+.opt.sel b{background:var(--gold);color:#b3142e}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--white);font:inherit;font-size:.8rem;cursor:pointer}
+.dot.done{background:var(--navy3);border-color:var(--gold2)}
+.dot.cur{background:var(--gold);color:#b3142e;border-color:var(--gold)}
+.score{text-align:center;padding:26px 16px}
+.ring{width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--navy3) 0)}
+.ring div{width:122px;height:122px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-family:Georgia,serif;font-size:2rem;color:var(--gold2)}
+.rev{margin-top:14px;border-radius:14px;padding:14px;background:var(--navy2);border-left:4px solid var(--bad)}
+.rev.right{border-left-color:var(--ok)}
+.rev h3{font-size:1rem;font-family:system-ui,sans-serif;margin-bottom:8px}
+.ans{font-size:.9rem;padding:4px 0;color:var(--mut)}
+.ans.c{color:var(--ok);font-weight:700}
+.ans.w{color:var(--bad);text-decoration:line-through}
+.back{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:6px 0}
+.hide{display:none}
+.foot{text-align:center;color:var(--mut);font-size:.75rem;margin-top:30px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}.card{padding:22px}}
+.sm{padding:8px 12px;font-size:.85rem}
+input,select,textarea{width:100%;background:var(--navy);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:11px 12px;font:inherit;margin:4px 0 10px}
+textarea{min-height:64px;resize:vertical}
+label:not(.btn){font-size:.85rem;color:var(--mut)}
+label.btn{display:block;text-align:center;margin:6px 0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1.5px solid #fff}
+.dq{background:var(--navy);border-radius:12px;padding:12px;margin:12px 0}
+.orow{display:flex;gap:8px;align-items:center}
+.orow input[type=radio]{width:22px;height:22px;margin:0;flex:none;accent-color:#fff}
+.orow input[type=text]{margin:4px 0}
+.wbn{background:var(--navy2);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;font-size:.8rem;margin-bottom:10px}
+.wbn.warn{background:#fff;color:#b3142e;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <div class="logo">
+    <svg viewBox="0 0 100 100" aria-label="Camelot Academy logo"><path d="M30 6h8v9h6V6h12v9h6V6h8v16H30z" fill="#fff"/><path d="M24 28h52v28c0 17-13 27-26 34C37 83 24 73 24 56z" fill="#fff"/><path d="M36 40l14 13 14-13 5 5-15 14v16h-8V59L31 45z" fill="#b3142e"/></svg>
+    <div class="brand">Camelot<small>Academy</small></div>
+  </div>
+  <div class="hero">
+    <h1>Welcome to <span class="gold">Camelot Academy</span></h1>
+    <p>Test your English in a noble setting. Choose a category below, answer the questions before time runs out and see your results instantly.</p>
+  </div>
+  <div class="grid" id="cats"></div>
+  <p id="hs" class="foot" style="margin:14px 0 0"></p>
+  <div id="hl"></div>
+  <div id="my"></div>
+  <p class="foot">© Camelot Academy<span> · <button class="back" id="adm" style="font-size:.75rem;padding:0">Admin Sign-in</button></span></p>
+</section>
+
+<section id="intro" class="hide">
+  <button class="back" id="b1">← All categories</button>
+  <div class="q score">
+    <div style="font-size:2.4rem" id="iIcon"></div>
+    <h2 id="iTitle" class="gold"></h2>
+    <p id="iText" style="color:var(--mut)"></p>
+    <p class="hide"><b id="iQ"></b><b id="iT"></b></p>
+    <p style="color:var(--mut);margin-bottom:0">Choose a test:</p><div id="tl"></div>
+  </div>
+</section>
+
+<section id="login" class="hide">
+  <div class="logo lg" style="padding-top:8px"></div>
+  <div class="q score">
+    <div class="num">Administrator access</div>
+    <h2>Admin Sign-in</h2>
+    <p id="lgm" style="color:var(--mut)"></p>
+    <div class="nav"><button class="btn gold-btn" id="lgc">Check access again</button><button class="btn ghost" id="lgh">Student site</button></div>
+    <p style="font-size:.78rem;color:var(--mut);margin:16px 0 0">Admin access uses your Claude account, verified by the platform on every request. The site owner can invite more admins as Editors from the Share menu. No passwords are stored on this site.</p>
+  </div>
+</section>
+
+<section id="admin" class="hide">
+  <div class="top"><span class="pill" id="arole"></span><button class="btn ghost sm" id="ab">Log out</button></div>
+  <div class="q">
+    <div class="num">Camelot Academy</div>
+    <h2>Admin Panel</h2>
+    <p id="amsg" style="color:var(--mut);margin:6px 0 10px"></p>
+    <div id="apanel" class="hide">
+      <label>Test category</label><select id="acat"></select>
+      <label>Test name</label><input id="aname" type="text" placeholder="e.g. Unit 5 Quiz">
+      <label>Time limit (minutes)</label><input id="amin" type="number" min="1" value="15">
+      <label>Tab-switch limit (test is auto-submitted after this many)</label><input id="amax" type="number" min="1" value="3">
+      <label>Attempts per student</label><input id="aatt" type="number" min="1" value="1">
+      <label>Answer protection</label><select id="apro"><option value="1">Strict – answers hidden, graded by Admin Panel</option><option value="0">Basic – instant results, answers sent to student’s browser</option></select>
+      <label class="btn gold-btn">Upload Test Photos<input id="afile" type="file" accept="image/*" multiple hidden></label>
+      <div class="thumbs" id="aprev"></div>
+      <button class="btn ghost" id="aocr" style="width:100%">Read Photos &amp; Extract Questions</button>
+      <div id="aqs"></div>
+      <button class="btn ghost" id="aadd" style="width:100%;margin-top:6px">+ Add Question</button>
+      <div id="aerr" class="hide" role="alert" style="margin:12px 0 0;padding:12px;border-radius:10px;background:#fff;color:#b3142e;font-weight:700"></div>
+      <label style="display:block;margin:8px 0"><input id="apub" type="checkbox" checked style="width:auto;margin:0 8px 0 0">Publish for students right away</label>
+      <button class="btn gold-btn" id="asave" style="width:100%;margin-top:10px">Save Test</button>
+    </div>
+  </div>
+  <h2 style="margin:22px 0 8px">Saved Tests</h2><div id="alist"></div>
+  <h2 style="margin:22px 0 8px">Student Results</h2><div id="rlist"></div>
+</section>
+
+<section id="gate" class="hide">
+  <button class="back" id="gb">← Back</button>
+  <div class="q">
+    <div class="num">Before you start</div>
+    <h2 id="gT"></h2>
+    <p id="gI" style="color:var(--mut);margin:0 0 12px"></p>
+    <div class="rev" style="border-left-color:#fff;margin-top:0">
+      <h3>Test rules</h3>
+      <div class="ans">• Switching to another tab or minimizing this page during the test is monitored and recorded.</div>
+      <div class="ans" id="gSw"></div>
+      <div class="ans">• The timer keeps running and your answers are saved if you refresh or close the page, but leaving the page is recorded as a violation.</div>
+      <div class="ans">• Questions and answer options are shuffled for each student.</div>
+      <div class="ans">• Only your name, answers and tab-switch count are saved. Other devices cannot be detected, so please follow your teacher’s exam rules.</div>
+    </div>
+    <label>Your full name</label><input id="gname" type="text" maxlength="60" placeholder="Name and surname">
+    <p id="gM" style="font-weight:700;margin:0 0 10px"></p>
+    <button class="btn gold-btn" id="gstart" style="width:100%">I understand – Start Test</button>
+  </div>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="top"><span class="pill" id="cat"></span><span class="pill" id="timer">00:00</span></div>
+  <div id="wbn" class="wbn hide"></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="q"><div class="num" id="qn"></div><h2 id="qt"></h2><div id="opts"></div></div>
+  <div class="nav"><button class="btn ghost" id="prev">Previous</button><button class="btn gold-btn" id="next">Next</button></div>
+  <div class="dots" id="dots"></div>
+  <button class="btn gold-btn" id="submit" style="width:100%;margin-top:18px">Submit Test</button>
+</section>
+
+<div id="wov" role="alertdialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(60,0,10,.92);align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))">
+  <div class="q" style="max-width:420px;width:100%;text-align:center">
+    <div style="width:54px;height:54px;border-radius:50%;background:#fff;color:#b3142e;font:800 2rem/54px Georgia,serif;margin:0 auto 10px">!</div>
+    <h2>Warning</h2>
+    <p id="wovT" style="color:var(--mut)"></p>
+    <button class="btn gold-btn" id="wovB" style="width:100%">Return to test</button>
+  </div>
+</div>
+
+<section id="result" class="hide">
+  <div class="q score">
+    <div class="num">Final Result</div>
+    <div class="ring" id="ring"><div id="pct"></div></div>
+    <h2 id="rt"></h2>
+    <p id="rs" style="color:var(--mut)"></p>
+    <div class="nav"><button class="btn ghost" id="again">Restart Test</button><button class="btn gold-btn" id="menu">All Tests</button></div>
+  </div>
+  <h2 style="margin:22px 0 4px" class="gold">Review Answers</h2>
+  <div id="review"></div>
+</section>
+
+</div>
+<script>
+const T={
+ielts:{n:"IELTS",i:"✎",m:15,d:"Reading and vocabulary practice in the style of the IELTS exam.",q:[
+["Choose the word closest in meaning to “considerable” in: The project required considerable effort.",["tiny","significant","careless","optional"],1],
+["The author’s tone in the passage can best be described as ______.",["objective","hostile","humorous","nostalgic"],0],
+["Which linking word shows contrast?",["Moreover","Therefore","However","Similarly"],2],
+["“The rise in temperature has been gradual.” Gradual means ______.",["sudden","slow and steady","dangerous","unknown"],1],
+["Which sentence is correct for describing a graph?",["Sales raised sharply in May.","Sales rose sharply in May.","Sales rised sharply in May.","Sales arose sharply in May."],1],["Which word best completes: The results were ______ with earlier research.",["consistent","consisting","consistence","consist"],0],["“Nevertheless” is used to ______.",["add information","show a result","introduce a contrast","give an example"],2],["The number of students ______ risen steadily since 2015.",["has","have","are","were"],0],["Choose the best synonym for “fluctuate”.",["remain stable","vary irregularly","disappear","double"],1],["In an essay, a topic sentence usually ______.",["ends the paragraph","states the main idea","gives a statistic","repeats the title"],1],["“The majority of respondents agreed.” Majority means ______.",["a few","none","most","exactly half"],2],["Which phrase is suitable for a formal letter?",["Hi mate!","I am writing to enquire about…","What’s up?","Gimme info."],1],["Pie charts are best used to show ______.",["change over time","proportions of a whole","a process","a map"],1],["The word “mitigate” means to ______.",["worsen","reduce the severity of","ignore","predict"],1],["Despite ______ hard, he failed the exam.",["study","studied","studying","to study"],2]]},
+multilevel:{n:"Multilevel",i:"♜",m:15,d:"Mixed questions from A2 to C1 to find your real level.",q:[
+["She ______ to school every day.",["go","goes","going","gone"],1],
+["If I ______ rich, I would travel the world.",["am","was being","were","will be"],2],
+["By next year, they ______ the building.",["will have finished","finish","are finishing","finished"],0],
+["Choose the correct sentence.",["He suggested to go out.","He suggested going out.","He suggested me going.","He suggested go out."],1],
+["Hardly ______ the door when the phone rang.",["I had opened","had I opened","I opened","did I opened"],1],["They ______ football when it started to rain.",["played","were playing","are playing","play"],1],["I’m looking forward to ______ you.",["see","seeing","saw","seen"],1],["This book is ______ than that one.",["more interesting","most interesting","interestinger","more interested"],0],["She said she ______ tired.",["is","was","be","were being"],1],["You ______ smoke here. It’s forbidden.",["don’t have to","mustn’t","needn’t","might not"],1],["He has been working here ______ five years.",["since","for","from","during"],1],["I wish I ______ more time.",["have","had","would have","has"],1],["The weather is ______ today.",["terrible","terribly","terror","terrify"],0],["Not only ______ late, but he also forgot the tickets.",["he was","was he","he is","is he"],1],["Had I known, I ______ you.",["would tell","will tell","would have told","told"],2]]},
+grammar:{n:"Grammar",i:"❡",m:12,d:"Tenses, articles, prepositions and sentence structure.",q:[
+["I have lived here ______ 2019.",["for","since","during","from"],1],
+["There isn’t ______ milk in the fridge.",["some","a","any","many"],2],
+["He is interested ______ history.",["on","at","in","for"],2],
+["The book ______ by millions of people.",["has read","has been read","have read","is reading"],1],
+["She asked me where ______.",["did I live","I lived","do I live","lived I"],1],["Neither of the boys ______ ready.",["are","is","were","be"],1],["I’d rather you ______ here.",["stay","stayed","will stay","staying"],1],["She is the girl ______ won the prize.",["which","who","whose","whom"],1],["We arrived ______ the airport at noon.",["to","at","in on","into at"],1],["He denied ______ the window.",["to break","breaking","break","broke"],1],["The children ______ in the garden now.",["plays","play","are playing","played"],2],["If it rains tomorrow, we ______ at home.",["stay","would stay","will stay","stayed"],2],["There ______ many people at the party.",["was","were","is","be"],1],["This is ______ interesting film I have ever seen.",["a most","the most","most","more"],1],["I haven’t seen him ______ last week.",["for","since","from","during"],1]]},
+vocabulary:{n:"Vocabulary",i:"✦",m:12,d:"Build your word power: synonyms, collocations and phrases.",q:[
+["Which word means “very happy”?",["miserable","delighted","anxious","reluctant"],1],
+["Make a ______ decision. (collocation)",["do","take","make up","give"],1],
+["The opposite of “ancient” is ______.",["modern","old","historic","rare"],0],
+["“To postpone” means to ______.",["cancel","delay","finish","repeat"],1],
+["A person who writes books is an ______.",["actor","author","editor","artist"],1],["A synonym of “enormous” is ______.",["tiny","huge","narrow","quiet"],1],["The opposite of “generous” is ______.",["kind","mean","brave","calm"],1],["“Reliable” means ______.",["can be trusted","very expensive","easy to break","always late"],0],["She ______ a risk.",["did","made","took","gave"],2],["“To reduce” means to ______.",["make smaller","make bigger","repeat","hide"],0],["A place where you borrow books is a ______.",["bakery","library","pharmacy","stadium"],1],["“Exhausted” means ______.",["very tired","very hungry","very angry","very late"],0],["Which word is a noun?",["quickly","happiness","beautiful","run"],1],["“Break the ice” means to ______.",["destroy something","start a conversation","feel cold","lose money"],1],["A synonym of “purchase” is ______.",["sell","buy","borrow","return"],1]]}
+};
+const $=id=>document.getElementById(id),L="ABCD";
+let key,qs,ans,cur,tm,ct,att=null,map=[],endAt=0,running=false,busy=false,armed=0,saved=[],pubd=[],mine=null,uid=null,pubReady=false,resumed=false,pq=Promise.resolve(),pt;
+function show(id){["home","intro","gate","quiz","result","admin","login"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function renderCats(){$("cats").innerHTML=Object.entries(T).map(([k,t])=>{const n=pubd.filter(x=>x.cat===k&&Array.isArray(x.q)&&x.q.length).length;return `<button class="card" data-k="${k}"><div class="ic">${t.i}</div><h3>${t.n}</h3><p>${t.d}</p><div class="meta">${n?n+" published test"+(n>1?"s":"")+" · ":""}practice: ${t.q.length} questions</div></button>`}).join("")}renderCats();
+$("cats").onclick=e=>{const c=e.target.closest(".card");if(!c)return;key=c.dataset.k;const t=T[key];$("iIcon").textContent=t.i;$("iTitle").textContent=t.n+" Test";$("iText").textContent=t.d;$("iQ").textContent=t.q.length;$("iT").textContent=t.m;renderTests();show("intro")};
+$("b1").onclick=()=>show("home");$("menu").onclick=()=>show("home");$("gb").onclick=()=>show("home");
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(q,seed){const r=rng(seed);map=[];qs=[];shuf(q.map((_,i)=>i),r).forEach(qi=>{const z=q[qi],om=shuf([0,1,2,3],r);map.push({qi,om});qs.push([z[0],om.map(o=>z[1][o]),z[2]==null||z[2]<0?-1:om.indexOf(z[2])])})}
+function mk(t){const st=t.strict!==false;return{id:t.id,name:t.name,m:t.minutes||15,cat:t.cat,strict:st,maxSw:t.maxSwitches||3,maxAtt:t.maxAttempts||1,q:t.q.map(z=>[z.t,z.o,st?-1:(z.a==null?-1:z.a)])}}
+function updBn(w){const b=$("wbn");if(!att){b.className="wbn hide";return}b.className="wbn"+(w?" warn":"");b.textContent=(w?"Warning: Leaving the test page is recorded. ":"Leaving this page is recorded. ")+"Violations: "+att.sw+" of "+ct.maxSw+"."}
+function launch(seed,restore){build(ct.q,seed);ans=qs.map((_,di)=>{if(!restore)return null;const o=restore[map[di].qi];return o==null?null:map[di].om.indexOf(o)});cur=0;running=true;busy=false;away=0;endAt=att?att.end:Date.now()+ct.m*60000;$("cat").textContent=T[ct.cat]?T[ct.cat].n:"Test";$("submit").textContent="Submit Test";armed=0;updBn(false);clearInterval(tm);show("quiz");draw();tick();tm=setInterval(tick,1000)}
+function tick(){if(!running)return;const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));const m=String(Math.floor(left/60)).padStart(2,"0"),s=String(left%60).padStart(2,"0");$("timer").textContent=m+":"+s;$("timer").classList.toggle("warn",left<=30);if(left<=0)finish("time")}
+function startPractice(t){ct=t;att=null;launch(Math.floor(Math.random()*2147483647))}
+function openGate(t){ct=t;$("gT").textContent=t.name;$("gI").textContent=t.q.length+" questions \u00b7 "+t.m+" minutes \u00b7 "+t.maxAtt+" attempt"+(t.maxAtt>1?"s":"")+" allowed";$("gSw").textContent="\u2022 After "+t.maxSw+" tab switches your test is submitted automatically.";$("gname").value=(mine&&mine.name)||"";$("gM").textContent="";$("gstart").disabled=false;show("gate")}
+function persist(x){if(!att||!db)return pq;const a=att;pq=pq.then(async()=>{try{await db.collection("results").doc(uid).update({attempts:{[a.aid]:Object.assign({ans:a.ans,sw:a.sw,log:a.log},x||{})}});return true}catch(e){return false}});return pq}
+function resume(aid,a){const t=pubd.find(x=>x.id===a.tid);att=Object.assign({},a,{aid:aid});att.ans=att.ans||{};att.log=att.log||[];if(!t){persist({status:"submitted",reason:"time",sub:Date.now()});att=null;return}ct=mk(t);launch(a.seed,att.ans);if(Date.now()<att.end){att.sw++;att.log.push(Date.now());persist();if(att.sw>=ct.maxSw)finish("tabs");else{updBn(true);warn("reload")}}}
+function tryResume(){if(resumed||!pubReady||mine===null||running||!uid)return;resumed=true;const e=Object.entries(mine.attempts||{}).find(([,a])=>a.status==="active");if(e)resume(e[0],e[1])}
+$("gstart").onclick=async()=>{const b=$("gstart"),gm=t=>{$("gM").textContent=t};if(!db||!uid)return gm("Please sign in to Claude to take this test.");const name=$("gname").value.trim();if(!name)return gm("Enter your full name to start.");b.disabled=true;gm("Starting\u2026");
+try{const ref=db.collection("results").doc(uid),sn=await ref.get();mine=sn.exists?sn.data():{};const at=Object.entries(mine.attempts||{}).filter(([,a])=>a.tid===ct.id),act=at.find(([,a])=>a.status==="active");
+if(act){resume(act[0],act[1]);return}
+if(!canAdm&&at.length>=ct.maxAtt+(gmine[ct.id]||0)){gm("You have used all attempts for this test.");b.disabled=false;return}
+const now=Date.now(),aid="a"+now.toString(36)+Math.random().toString(36).slice(2,5),seed=Math.floor(Math.random()*2147483647),a={tid:ct.id,tname:ct.name,cat:ct.cat,start:now,end:now+ct.m*60000,seed:seed,sw:0,log:[],ans:{},status:"active",nq:ct.q.length,maxSw:ct.maxSw};
+try{sn.exists?await ref.update({name:name,attempts:{[aid]:a}}):await ref.set({name:name,attempts:{[aid]:a}});att=Object.assign({aid:aid},a);launch(seed)}
+catch(e){if(ct.strict){gm("Your account cannot submit results to this site yet. Ask your teacher for Contributor access.");b.disabled=false;return}att=null;launch(seed)}
+}catch(e){gm("Could not start the test ("+((e&&e.code)||"error")+"). Try again.");b.disabled=false}};
+function draw(){const q=qs[cur];$("qn").textContent="Question "+(cur+1)+" of "+qs.length;$("qt").textContent=q[0];
+$("opts").innerHTML=q[1].map((o,i)=>`<button class="opt ${ans[cur]===i?"sel":""}" data-i="${i}"><b>${L[i]}</b><span>${esc(o)}</span></button>`).join("");
+$("prog").style.width=((cur+1)/qs.length*100)+"%";$("prev").disabled=cur===0;$("next").disabled=cur===qs.length-1;
+$("dots").innerHTML=qs.map((_,i)=>`<button class="dot ${i===cur?"cur":ans[i]!==null?"done":""}" data-i="${i}">${i+1}</button>`).join("")}
+$("opts").onclick=e=>{const o=e.target.closest(".opt");if(!o||!running)return;const i=+o.dataset.i;ans[cur]=i;if(att){att.ans[map[cur].qi]=map[cur].om[i];clearTimeout(pt);persist()}draw()};
+$("dots").onclick=e=>{const d=e.target.closest(".dot");if(!d)return;cur=+d.dataset.i;draw()};
+$("prev").onclick=()=>{cur--;draw()};$("next").onclick=()=>{cur++;draw()};
+$("submit").onclick=()=>{if(!running)return;const un=ans.filter(a=>a===null).length;if(!un||armed){armed=0;$("submit").textContent="Submit Test";finish("manual");return}armed=1;$("submit").textContent=un+" unanswered \u2013 tap again to submit"};
+let away=0,bt;
+function warn(k){const left=Math.max(0,ct.maxSw-att.sw);$("wovT").textContent=(k==="reload"?"You left the exam page (it was refreshed or reopened). ":"You left the exam page. ")+"This is violation "+att.sw+" of "+ct.maxSw+" and your teacher can see it. Your answers and timer were saved. "+(left===1?"One more violation and your test is submitted automatically.":left+" more violations and your test is submitted automatically.");$("wov").style.display="flex"}
+$("wovB").onclick=()=>{$("wov").style.display="none"};
+function leave(){if(!running||!att||busy||away)return;away=Date.now();att.sw++;att.log.push(away);persist();if(att.sw>=ct.maxSw)finish("tabs")}
+function back(){if(!away)return;away=0;if(!running||!att)return;tick();if(!running)return;if(att.sw>=ct.maxSw){finish("tabs");return}updBn(true);warn()}
+document.addEventListener("visibilitychange",()=>{document.hidden?leave():back()});
+window.addEventListener("blur",()=>{clearTimeout(bt);bt=setTimeout(()=>{if(!document.hasFocus())leave()},1500)});
+window.addEventListener("focus",()=>{clearTimeout(bt);if(!document.hidden)back()});
+window.addEventListener("pagehide",()=>{if(running&&att)persist()});
+async function finish(reason){if(!running||busy)return;busy=true;clearTimeout(pt);
+if(!att){running=false;clearInterval(tm);busy=false;renderRes("");return}
+const base={status:"submitted",reason:reason,sub:Date.now()};
+if(!ct.strict){let sc=0;qs.forEach((q,i)=>{if(ans[i]===q[2])sc++});base.status="graded";base.score=sc;base.total=qs.length;base.pct=Math.round(sc/qs.length*100)}
+const ok=await persist(base);
+if(!ok){busy=false;const b=$("wbn");b.className="wbn warn";b.textContent="Could not save your answers. Check your connection, then tap Submit Test again.";return}
+running=false;clearInterval(tm);busy=false;$("wov").style.display="none";Object.assign(att,base);ct.strict?pending(reason):renderRes(reason==="tabs"?" Submitted automatically after reaching the tab-switch limit.":reason==="time"?" Time ran out.":"")}
+function pending(r){$("ring").style.setProperty("--p",0);$("pct").textContent="\u2713";$("rt").textContent="Test submitted";$("rs").textContent="Your answers are saved"+(r==="tabs"?" (submitted automatically after reaching the tab-switch limit)":r==="time"?" (time ran out)":"")+". Your score will appear here after your teacher\u2019s Admin Panel grades it. You can close this page and come back later. Violations recorded: "+(att?att.sw:0)+".";$("review").innerHTML="";setAgain();show("result")}
+function setAgain(){const b=$("again");if(ct.practice){b.textContent="Restart Test";b.classList.remove("hide");return}const used=Object.values((mine&&mine.attempts)||{}).filter(a=>a.tid===ct.id).length;b.textContent="Try Again";b.classList.toggle("hide",!(canAdm||used<ct.maxAtt+(gmine[ct.id]||0)))}
+$("again").onclick=()=>{ct.practice?startPractice(ct):openGate(ct)};
+function renderRes(note){const n=qs.length;let sc=0;qs.forEach((q,i)=>{if(ans[i]===q[2])sc++});const p=Math.round(sc/n*100);
+$("ring").style.setProperty("--p",p);$("pct").textContent=p+"%";
+$("rt").textContent=p>=80?"Excellent work!":p>=50?"Good effort!":"Keep practising!";
+$("rs").textContent="You scored "+sc+" out of "+n+" in "+ct.name+"."+(note||"");
+$("review").innerHTML=qs.map((q,i)=>{const ok=ans[i]===q[2];return `<div class="rev ${ok?"right":""}"><h3>${i+1}. ${esc(q[0])}</h3>${q[1].map((o,j)=>`<div class="ans ${j===q[2]?"c":j===ans[i]?"w":""}">${L[j]}. ${esc(o)}${j===q[2]?" \u2713":""}${j===ans[i]&&!ok?" \u2717 (your answer)":""}</div>`).join("")}${ans[i]===null?'<div class="ans w" style="text-decoration:none">Not answered</div>':""}</div>`}).join("");
+setAgain();show("result")}
+function showGraded(a){const t=pubd.find(x=>x.id===a.tid);att=null;if(!t){$("ring").style.setProperty("--p",a.pct);$("pct").textContent=a.pct+"%";$("rt").textContent=a.tname||"Result";$("rs").textContent="You scored "+a.score+" out of "+a.total+". The review is no longer available.";$("review").innerHTML="";$("again").classList.add("hide");show("result");return}
+ct=mk(t);build(ct.q,a.seed);ans=qs.map((_,di)=>{const o=(a.ans||{})[map[di].qi];return o==null?null:map[di].om.indexOf(o)});qs.forEach((q,di)=>{q[2]=map[di].om.indexOf((a.key||{})[map[di].qi])});
+renderRes((a.reason==="tabs"?" Submitted automatically after reaching the tab-switch limit.":a.reason==="time"?" Time ran out.":"")+" Tab switches recorded: "+(a.sw||0)+".")}
+function renderMine(){const h=$("my");h.innerHTML="";const e=Object.entries((mine&&mine.attempts)||{}).filter(([,a])=>a.status!=="active").sort((x,y)=>(y[1].sub||0)-(x[1].sub||0));if(!e.length)return;const t=document.createElement("h2");t.className="gold";t.style.margin="26px 0 4px";t.textContent="My Results";h.appendChild(t);
+e.forEach(([aid,a])=>{const b=document.createElement("button");b.className="card";b.style.cssText="width:100%;margin-top:8px;display:block";const n=document.createElement("h3");n.textContent=a.tname||"Test";const m=document.createElement("div");m.className="meta";m.textContent=a.status==="graded"?"Score: "+a.score+"/"+a.total+" ("+a.pct+"%) \u00b7 tap to review":"Submitted \u00b7 waiting for grading";b.append(n,m);b.onclick=()=>{if(a.status==="graded")showGraded(Object.assign({},a))};h.appendChild(b)})}
+function onMine(){renderMine();if(!$("result").classList.contains("hide")&&att&&att.status==="submitted"){const a=(mine.attempts||{})[att.aid];if(a&&a.status==="graded")showGraded(Object.assign({},a))}tryResume()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db,sample,lim,canAdm=false,drafts=[],files=[],resDocs=[],grading=0,fx=0,U=null,role="",unlocked=false,adminSubs=[],grantDocs={},gmine={},idle;
+const IDLE=window.__IDLE||600000;
+const msg=t=>{if($("apanel").classList.contains("hide")){$("amsg").textContent=t;return}const e=$("aerr");e.textContent=t;e.classList.toggle("hide",!t);if(t)e.scrollIntoView({block:"center",behavior:"smooth"})};
+$("acat").innerHTML=Object.entries(T).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join("");
+function pubDoc(s){const st=s.strict!==false;return{cat:s.cat,name:s.name,minutes:s.minutes||15,published:true,strict:st,maxSwitches:s.maxSwitches||3,maxAttempts:s.maxAttempts||1,q:(s.q||[]).map(z=>st?{t:z.t,o:z.o}:{t:z.t,o:z.o,a:z.a}),ts:s.ts||0}}
+function testBtn(x,go){const b=document.createElement("button");b.className="btn gold-btn";b.style.cssText="width:100%;margin-top:10px";b.textContent=x.name+" \u00b7 "+x.q.length+" questions \u00b7 "+x.m+" min";b.onclick=go;return b}
+function renderTests(){const t=T[key],list=[{name:"Sample Test (practice)",q:t.q,m:t.m,practice:true,cat:key}].concat(pubd.filter(x=>x.cat===key&&Array.isArray(x.q)&&x.q.length).map(mk));
+$("tl").innerHTML="";list.forEach(x=>$("tl").appendChild(testBtn(x,()=>{x.practice?startPractice(x):openGate(x)})))}
+function renderHome(){const h=$("hl");h.innerHTML="";const g={};pubd.forEach(x=>{if(Array.isArray(x.q)&&x.q.length&&T[x.cat])(g[x.cat]=g[x.cat]||[]).push(x)});const ks=Object.keys(g);if(!ks.length)return;const t=document.createElement("h2");t.style.margin="26px 0 4px";t.className="gold";t.textContent="Available Tests";h.appendChild(t);
+ks.forEach(k=>{const c=document.createElement("div");c.className="num";c.style.margin="14px 0 0";c.textContent=T[k].n;h.appendChild(c);g[k].forEach(p=>{const x=mk(p),b=document.createElement("button");b.className="card";b.style.cssText="width:100%;margin-top:8px;display:block";const nm=document.createElement("h3");nm.textContent=x.name;const mt=document.createElement("div");mt.className="meta";mt.textContent=x.q.length+" questions \u00b7 "+x.m+" min \u00b7 Tap to start";b.append(nm,mt);b.onclick=()=>{key=k;openGate(x)};h.appendChild(b)})})}
+function renderList(){const b=$("alist");b.innerHTML="";if(!canAdm){b.textContent="Sign in as the owner or an editor to manage tests.";return}if(!saved.length){b.textContent="No saved tests yet.";return}
+saved.forEach(s=>{const r=document.createElement("div");r.className="rev"+(s.published?" right":"");const n=document.createElement("h3");n.textContent=s.name+" \u00b7 "+(T[s.cat]?T[s.cat].n:s.cat)+" \u00b7 "+(s.q||[]).length+" questions";r.appendChild(n);
+const st=document.createElement("div");st.className="ans";st.textContent=s.published?"\u25cf Published \u2013 visible to students":"\u25cb Unpublished \u2013 hidden from students";r.appendChild(st);
+const lb=t=>{const l=document.createElement("label");l.textContent=t;r.appendChild(l)};
+lb("Tab-switch limit");const sw=document.createElement("input");sw.type="number";sw.min=1;sw.value=s.maxSwitches||3;r.appendChild(sw);
+lb("Attempts per student");const at=document.createElement("input");at.type="number";at.min=1;at.value=s.maxAttempts||1;r.appendChild(at);
+lb("Answer protection");const pr=document.createElement("select");pr.innerHTML='<option value="1">Strict \u2013 answers hidden, graded by Admin Panel</option><option value="0">Basic \u2013 instant results, answers sent to student\u2019s browser</option>';pr.value=s.strict===false?"0":"1";r.appendChild(pr);
+const us=document.createElement("button");us.className="btn ghost sm";us.textContent="Update settings";us.onclick=async()=>{if(!ok())return;us.disabled=true;try{const u={maxSwitches:Math.max(1,Math.round(+sw.value)||3),maxAttempts:Math.max(1,Math.round(+at.value)||1),strict:pr.value==="1"};await db.collection("tests").doc(s.id).update(u);if(s.published)await db.collection("pub").doc(s.id).set(pubDoc(Object.assign({},s,u)));msg("Settings updated.")}catch(e){msg("Could not update settings ("+((e&&e.code)||"error")+").")}us.disabled=false};r.appendChild(us);
+const pb=document.createElement("button");pb.className="btn gold-btn sm";pb.style.cssText="margin:8px 8px 0 0";pb.textContent=s.published?"Unpublish":"Publish";
+pb.onclick=async()=>{if(!ok())return;pb.disabled=true;try{if(s.published){await db.collection("pub").doc(s.id).delete();await db.collection("tests").doc(s.id).update({published:false})}else{await db.collection("pub").doc(s.id).set(pubDoc(s));await db.collection("tests").doc(s.id).update({published:true})}}catch(e){msg("Could not change publish status ("+((e&&e.code)||"error")+").")}pb.disabled=false};r.appendChild(pb);
+const x=document.createElement("button");x.className="btn ghost sm";x.style.marginTop="8px";x.textContent="Delete";let arm=0;x.onclick=async()=>{if(!ok())return;if(!arm){arm=1;x.textContent="Tap again to delete";setTimeout(()=>{arm=0;x.textContent="Delete"},3000);return}try{await db.collection("pub").doc(s.id).delete();await db.collection("tests").doc(s.id).delete()}catch(e){msg("Could not delete.")}};r.appendChild(x);b.appendChild(r)})}
+function renderRows(){const b=$("rlist");b.innerHTML="";const rows=[];resDocs.forEach(d=>Object.values(d.attempts||{}).forEach(a=>rows.push({n:d.name||"Unnamed",a:a,sid:d.id})));if(!rows.length){b.textContent="No student results yet.";return}rows.sort((x,y)=>(y.a.sub||y.a.start||0)-(x.a.sub||x.a.start||0));
+rows.forEach(({n,a,sid})=>{const r=document.createElement("div");r.className="rev"+(a.status==="graded"?" right":"");const h=document.createElement("h3");h.textContent=n+" \u00b7 "+(a.tname||"Test");const l1=document.createElement("div");l1.className="ans";l1.textContent=(a.status==="graded"?"Score: "+a.score+"/"+a.total+" ("+a.pct+"%)":a.status==="submitted"?"Submitted \u00b7 grading\u2026":"In progress / not submitted")+(a.corrected?" \u00b7 \u26a0 score recalculated from the saved answers":"");const l2=document.createElement("div");l2.className="ans";l2.textContent="Violations (left the exam page): "+(a.sw||0)+" of "+(a.maxSw||"?")+" \u00b7 "+({manual:"Submitted by student",time:"Time ran out",tabs:"Auto-submitted (tab-switch limit)"}[a.reason]||"Not submitted yet")+(a.sub?" \u00b7 "+new Date(a.sub).toLocaleString():"");if(a.sw>0)l2.style.fontWeight="700";r.append(h,l1,l2);if((a.log||[]).length){const l4=document.createElement("div");l4.className="ans";l4.textContent="Left the page at: "+a.log.map(t=>new Date(t).toLocaleTimeString()).join(", ");r.append(l4)}
+if(a.status!=="active"){const g=(grantDocs[sid]||{})[a.tid]||0,l3=document.createElement("div");l3.className="ans";l3.textContent="Extra attempts granted for this test: "+g;const gb=document.createElement("button");gb.className="btn gold-btn sm";gb.style.marginTop="8px";gb.textContent="Grant 1 more attempt";
+gb.onclick=async()=>{if(!ok())return;gb.disabled=true;try{const ref=db.collection("grants").doc(sid),sn=await ref.get(),cur=sn.exists?sn.data():{};cur[a.tid]=(cur[a.tid]||0)+1;await ref.set(cur);msg("Granted 1 extra attempt to "+n+". Total extra for this test: "+cur[a.tid]+".")}catch(e){msg("Could not grant a retake ("+((e&&e.code)||"error")+").")}gb.disabled=false};r.append(l3,gb)}
+b.appendChild(r)})}
+async function gradeAll(){if(!unlocked||!canAdm||grading||!saved.length)return;grading=1;try{for(const d of resDocs)for(const [aid,a] of Object.entries(d.attempts||{})){if(a.status==="active")continue;const t=saved.find(x=>x.id===a.tid);if(!t)continue;const key={};let sc=0;t.q.forEach((z,i)=>{key[i]=z.a;if(a.ans&&a.ans[i]===z.a)sc++});const n=t.q.length;
+if(a.status==="graded"&&a.score===sc&&a.total===n&&a.key)continue;
+const u={status:"graded",score:sc,total:n,pct:Math.round(sc/n*100),key:key,gr:Date.now()};if(a.status==="graded"&&(a.score!==sc||a.total!==n))u.corrected=true;await db.collection("results").doc(d.id).update({attempts:{[aid]:u}})}}catch(e){}grading=0}
+async function fixPub(){if(!unlocked||!canAdm||fx||!saved.length)return;fx=1;try{for(const p of pubd){const s=saved.find(x=>x.id===p.id);if(!s||!s.published)continue;if((p.strict!==false&&(p.q||[]).some(z=>"a" in z))||p.maxAttempts===undefined)await db.collection("pub").doc(p.id).set(pubDoc(s))}}catch(e){}fx=0}
+const hs=t=>{$("hs").textContent=t};hs("Loading published tests…");setTimeout(()=>{if(!pubReady)hs("Published tests could not be loaded yet. Make sure you are signed in to Claude, then reload this page.")},10000);
+function onPub(s){pubd=s.docs.map(d=>Object.assign({id:d.id},d.data()));pubReady=true;hs(pubd.some(x=>Array.isArray(x.q)&&x.q.length)?"":"No published tests yet.");renderCats();renderHome();if(!$("intro").classList.contains("hide"))renderTests();tryResume();fixPub()}
+function onSaved(s){saved=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderList();fixPub();gradeAll()}
+function onRes(s){resDocs=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderRows();gradeAll()}
+const ready=(async()=>{let u=null;try{u=await claude.use("user")}catch(e){}U=u;
+try{db=await claude.use("db")}catch(e){}
+try{if(u)canAdm=!!(await u.canEdit())}catch(e){}
+try{if(u)uid=await u.id()}catch(e){}
+if(!db)return hs("Tests from your teacher are not available in this view. Open the site while signed in to Claude.");
+db.collection("pub").onSnapshot(onPub,e=>hs("Could not load published tests ("+((e&&e.code)||"error")+")."));
+if(uid){db.collection("results").doc(uid).onSnapshot(sn=>{mine=sn.exists?sn.data():{};onMine()},()=>{if(mine===null)mine={}});db.collection("grants").doc(uid).onSnapshot(sn=>{gmine=sn.exists?sn.data():{}},()=>{gmine={}})}})();
+async function verify(){try{if(!U){canAdm=false;role="";return}canAdm=!!(await U.canEdit());role=canAdm?((await U.isOwner())?"Owner":"Editor"):""}catch(e){canAdm=false;role=""}}
+function ok(){if(unlocked&&canAdm)return true;lockAdmin("Please check your admin access again.");return false}
+function lgShow(m){$("lgm").textContent=m}
+function startAdminData(){if(adminSubs.length||!db)return;adminSubs=[db.collection("tests").onSnapshot(onSaved,()=>{}),db.collection("results").onSnapshot(onRes,()=>{}),db.collection("grants").onSnapshot(sn=>{grantDocs={};sn.docs.forEach(d=>{grantDocs[d.id]=d.data()});renderRows()},()=>{})]}
+function stopAdminData(){adminSubs.forEach(u=>{try{u&&u()}catch(e){}});adminSubs=[]}
+function idleReset(){if(!unlocked)return;clearTimeout(idle);idle=setTimeout(()=>lockAdmin("Locked after a period of inactivity. Check your access to continue."),IDLE)}
+["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,idleReset,{passive:true}));
+setInterval(async()=>{if(!unlocked)return;await verify();if(!canAdm)lockAdmin("Your admin access is no longer valid.")},60000);
+function lockAdmin(m){unlocked=false;stopAdminData();saved=[];resDocs=[];grantDocs={};drafts=[];files=[];["alist","rlist","aqs","aprev"].forEach(i=>{$(i).innerHTML=""});$("apanel").classList.add("hide");clearTimeout(idle);
+if(m){if(location.hash!=="#admin")location.hash="admin";show("login");lgShow(m)}else{if(location.hash)location.hash="";show("home")}}
+function enterAdmin(){unlocked=true;$("arole").textContent=role+" \u00b7 signed in";$("apanel").classList.remove("hide");show("admin");msg("");startAdminData();idleReset();renderList();renderRows()}
+async function goAdmin(){show("login");lgShow("Checking your access\u2026");await ready;await verify();if(canAdm){enterAdmin();return}lgShow(!U?"You are not signed in. Sign in to Claude, then tap \u201cCheck access again\u201d.":"Access denied. This account is not an administrator of Camelot Academy. Only the site owner and invited editors can open the dashboard.")}
+function route(){if(location.hash==="#admin"){if(!unlocked)goAdmin()}else if(unlocked)lockAdmin();else if(!$("login").classList.contains("hide"))show("home")}
+document.querySelectorAll(".logo.lg").forEach(e=>{e.innerHTML=document.querySelector("#home .logo").innerHTML});
+$("adm").onclick=()=>{if(location.hash==="#admin")route();else location.hash="admin"};
+$("ab").onclick=()=>lockAdmin();
+$("lgc").onclick=goAdmin;$("lgh").onclick=()=>{if(location.hash)location.hash="";show("home")};
+addEventListener("hashchange",route);route();
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=()=>r("");x.readAsDataURL(f)});
+const shrink=(f,u)=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>r(b||f),"image/jpeg",.85)};im.onerror=()=>r(f);im.src=u});
+function thumbs(){const p=$("aprev");p.innerHTML="";files.forEach((f,i)=>{const im=document.createElement("img");im.src=f.u;im.alt="Photo "+(i+1);im.title="Tap to remove";im.onclick=()=>{files.splice(i,1);thumbs()};p.appendChild(im)});if(files.length){const h=document.createElement("small");h.style.color="var(--mut)";h.textContent="Tap a photo to remove it.";p.appendChild(h)}}
+$("afile").onchange=async e=>{const picked=Array.from(e.target.files);e.target.value="";msg("Loading photos…");for(const f of picked){const u=await rd(f);files.push({b:await shrink(f,u),u})}msg("");thumbs()};
+function renderDrafts(){const box=$("aqs");box.innerHTML="";drafts.forEach((d,i)=>{const w=document.createElement("div");w.className="dq";const h=document.createElement("b");h.textContent="Question "+(i+1)+" – select the correct answer";w.appendChild(h);const t=document.createElement("textarea");t.value=d.t;t.oninput=()=>{d.t=t.value};w.appendChild(t);d.o.forEach((o,j)=>{const r=document.createElement("div");r.className="orow";const rb=document.createElement("input");rb.type="radio";rb.name="c"+i;rb.checked=d.a===j;rb.onchange=()=>{d.a=j};const x=document.createElement("input");x.type="text";x.placeholder=L[j]+" option";x.value=o;x.oninput=()=>{d.o[j]=x.value};r.append(rb,x);w.appendChild(r)});const del=document.createElement("button");del.className="btn ghost sm";del.textContent="Remove question";del.onclick=()=>{drafts.splice(i,1);renderDrafts()};w.appendChild(del);box.appendChild(w)})}
+$("aadd").onclick=()=>{drafts.push({t:"",o:["","","",""],a:-1});renderDrafts()};
+const PROMPT='These photos are pages of a paper multiple-choice test, in order. Read all the text and return ONLY a JSON array of the questions in order. Each item: {"n": question number as printed or null, "t": question text, "o": [text of option A, B, C, D without the letters], "a": index 0-3 of the correct answer only if an answer key or mark is clearly visible, otherwise -1}. If a question has fewer than 4 options use empty strings; if more, keep the first 4. Merge questions split across photos. Keep the original wording and spelling. Do not invent or solve questions.';
+$("aocr").onclick=async()=>{if(!ok())return;if(!files.length)return msg("Upload at least one photo first.");if(!sample){try{sample=await claude.use("sample");lim=sample?await sample.limits().catch(()=>null):null}catch(e){}}if(!sample)return msg("Photo reading is not available in this view.");const bt=$("aocr");bt.disabled=true;msg("Reading photos… this can take up to a minute.");try{const max=lim&&lim.images?lim.images.maxCount:files.length;const r=await sample.json(PROMPT,{images:files.slice(0,max).map(x=>x.b)});const arr=Array.isArray(r)?r:(r&&r.questions)||[];drafts=drafts.concat(arr.map(z=>({t:String(z.t||""),o:[0,1,2,3].map(i=>String((z.o||[])[i]||"")),a:Number.isInteger(z.a)&&z.a>=0&&z.a<4?z.a:-1})));renderDrafts();msg(arr.length?arr.length+" questions found. Check them, fix any mistakes and select each correct answer.":"No questions found. Try clearer photos.")}catch(e){msg(e&&e.code==="not_granted"?"Permission to use Claude was declined.":"Could not read the photos ("+((e&&e.code)||"error")+"). Try fewer or clearer photos.")}finally{bt.disabled=false}};
+$("asave").onclick=async()=>{const bt=$("asave");
+if(!ok())return;if(!db)return msg("Saving is not available here.");
+const name=$("aname").value.trim(),mins=+$("amin").value;
+if(!name)return msg("Enter a test name before saving.");
+if(!(mins>=1))return msg("Enter a time limit of at least 1 minute.");
+if(!drafts.length)return msg(files.length?"No questions yet. You uploaded photos but have not extracted them. Tap \u201cRead Photos & Extract Questions\u201d first.":"No questions yet. Upload photos and extract them, or tap + Add Question.");
+for(let i=0;i<drafts.length;i++){const d=drafts[i];if(!d.t.trim())return msg("Question "+(i+1)+" has no text. Fill it in or remove it.");if(d.o.some(o=>!o.trim()))return msg("Question "+(i+1)+": fill in all 4 answer options.");if(d.a<0)return msg("Question "+(i+1)+": select the correct answer.")}
+bt.disabled=true;bt.textContent="Saving\u2026";const c=$("acat").value,n=drafts.length,sl=Math.max(1,Math.round(+$("amax").value)||3),na=Math.max(1,Math.round(+$("aatt").value)||1),st=$("apro").value==="1";
+const ref=db.collection("tests").doc(),pu=$("apub").checked,obj={cat:c,name:name,minutes:Math.round(mins),maxSwitches:sl,maxAttempts:na,strict:st,q:drafts.map(d=>({t:d.t.trim(),o:d.o.map(o=>o.trim()),a:d.a})),published:pu,ts:Date.now()};
+try{await Promise.race([(async()=>{await ref.set(obj);if(pu)await db.collection("pub").doc(ref.id).set(pubDoc(obj))})(),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),15000))]);
+drafts=[];files=[];thumbs();renderDrafts();$("aname").value="";msg("\u2713 Saved \u201c"+name+"\u201d ("+n+" questions) in "+T[c].n+". "+(pu?" It is published and visible to students.":" It is unpublished: tap Publish in Saved Tests so students can see it."))}
+catch(e){msg("Could not save ("+((e&&e.code)||"error")+"). "+((e&&e.message)||"Please try again."))}
+finally{bt.disabled=false;bt.textContent="Save Test"}};
+</script>
+</body>
+</html>
